@@ -1,0 +1,16 @@
+FROM crystallang/crystal:latest-alpine
+
+WORKDIR /app
+
+# Alpineではパッケージ名が Debian系と異なります
+# libyaml-dev -> yaml-dev
+RUN apk add --no-cache \
+    build-base \
+    postgresql-client \
+    libxml2-dev \
+    yaml-dev \
+    gmp-dev \
+    tzdata \
+    openssl-dev
+
+CMD ["shards", "install", "&&", "crystal", "run", "src/app.cr"]
