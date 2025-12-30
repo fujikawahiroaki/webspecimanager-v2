@@ -4,14 +4,18 @@ services:
     ports:
       - "5432:5432"
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: password
-      POSTGRES_DB: specimanager_dev
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
       - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
   api:
-    build: 
+    build:
       context: ./backend
       dockerfile: Dockerfile.dev
     volumes:
@@ -19,9 +23,17 @@ services:
     ports:
       - "3000:3000"
     environment:
-      DATABASE_URL: postgres://postgres:password@db:5432/specimanager_dev
+      HOME: /app
+      DATABASE_URL: ${DATABASE_URL}
+      DB_POOL_SIZE: ${DB_POOL_SIZE}
+      DB_INITIAL_POOL_SIZE: ${DB_INITIAL_POOL_SIZE}
+      DB_CHECKOUT_TIMEOUT: ${DB_CHECKOUT_TIMEOUT}
+      DB_RETRY_ATTEMPTS: ${DB_RETRY_ATTEMPTS}
+      DB_SSL_MODE: ${DB_SSL_MODE}
+    user: "${UID}:${GID}"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
   web:
     image: node:22-alpine
@@ -33,6 +45,8 @@ services:
       - "5173:5173"
     environment:
       VITE_API_URL: http://localhost:3000
+      HOME: /app
+    user: "${UID}:${GID}"
 
 volumes:
   db_data:

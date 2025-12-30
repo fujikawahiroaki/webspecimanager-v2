@@ -1,0 +1,78 @@
+version: 2.0
+shards:
+  backtracer:
+    git: https://github.com/sija/backtracer.cr.git
+    version: 1.2.4
+
+  bindata:
+    git: https://github.com/spider-gazelle/bindata.git
+    version: 2.1.1
+
+  cron_parser:
+    git: https://github.com/kostya/cron_parser.git
+    version: 0.4.0
+
+  db:
+    git: https://github.com/crystal-lang/crystal-db.git
+    version: 0.13.1
+
+  dotenv:
+    git: https://github.com/drum445/dotenv.git
+    version: 0.5.0
+
+  ed25519:
+    git: https://github.com/spider-gazelle/ed25519.git
+    version: 1.1.0
+
+  exception_page:
+    git: https://github.com/crystal-loot/exception_page.git
+    version: 0.5.0
+
+  future:
+    git: https://github.com/crystal-community/future.cr.git
+    version: 1.0.0
+
+  iso_codes:
+    git: https://github.com/mamantoha/iso_codes.git
+    version: 0.5.0
+
+  jwks:
+    git: https://github.com/place-labs/jwks.git
+    version: 0.2.1
+
+  jwt:
+    git: https://github.com/crystal-community/jwt.git
+    version: 1.7.1
+
+  kemal:
+    git: https://github.com/kemalcr/kemal.git
+    version: 1.8.0
+
+  micrate:
+    git: https://github.com/amberframework/micrate.git
+    version: 0.15.1+git.commit.647fac0490a522956fef305c720e8ebf1422a87d
+
+  openssl_ext:
+    git: https://github.com/spider-gazelle/openssl_ext.git
+    version: 2.8.3
+
+  pg:
+    git: https://github.com/will/crystal-pg.git
+    version: 0.29.0
+
+  postgis:
+    git: https://github.com/fujikawahiroaki/postgis.git
+    version: 0.1.0+git.commit.02e95a2e51296349f9a395fa090d1a7d626df25d
+
+  radix:
+    git: https://github.com/luislavena/radix.git
+    version: 0.4.1
+
+  simple_retry:
+    git: https://github.com/spider-gazelle/simple_retry.git
+    version: 1.1.1
+
+  tasker:
+    git: https://github.com/spider-gazelle/tasker.git
+    version: 2.1.4
+

@@ -19,6 +19,7 @@ dependencies:
     github: will/crystal-pg
   micrate:
     github: amberframework/micrate
+    branch: master
   dotenv:
     github: drum445/dotenv
   jwt:
